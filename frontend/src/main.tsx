@@ -138,14 +138,31 @@ function App() {
   }
   return (
     <main>
+      <div className="topbar">
+        <a className="brand" href="/" aria-label="Arrowstack Task Manager home">
+          <span className="brand-mark" aria-hidden="true">
+            A<span>.</span>
+          </span>
+          <span>
+            arrowstack<span className="brand-product">TASK MANAGER</span>
+          </span>
+        </a>
+        <span className="workspace-label">
+          <span className="online-dot" /> Your personal workspace
+        </span>
+        <span className="project-label">PROJECT 02</span>
+      </div>
       <header>
         <div>
-          <p className="eyebrow">ARROWSTACK / PROJECT 02</p>
+          <p className="eyebrow">A LITTLE FOCUS. A LOT OF PROGRESS.</p>
           <h1>Make room for progress.</h1>
-          <p>Your tasks, priorities and next steps in one place.</p>
+          <p className="hero-description">
+            A clear view of what matters. Turn your next steps into done.
+          </p>
         </div>
         {user && (
           <button
+            className="signout secondary"
             disabled={busy}
             onClick={async () => {
               setBusy(true);
@@ -228,23 +245,79 @@ function App() {
         </section>
       ) : (
         <>
-          <h2>Hello, {user.name}</h2>
+          <div className="dashboard-heading">
+            <div>
+              <p className="eyebrow">YOUR OVERVIEW</p>
+              <h2>Hello, {user.name}</h2>
+            </div>
+            <p>Small steps. Steady progress.</p>
+          </div>
           <section className="stats" aria-label="Task summary">
-            {Object.entries(summary).map(([key, value]) => (
-              <article key={key}>
-                <strong>{value}</strong>
-                <span>{key === "inProgress" ? "In progress" : key}</span>
+            {[
+              {
+                key: "total",
+                label: "Total tasks",
+                icon: "\u25a6",
+                hint: "Everything in your workspace",
+              },
+              {
+                key: "todo",
+                label: "To do",
+                icon: "\u25cb",
+                hint: "Ready when you are",
+              },
+              {
+                key: "inProgress",
+                label: "In progress",
+                icon: "\u2197",
+                hint: "Keep the momentum going",
+              },
+              {
+                key: "done",
+                label: "Completed",
+                icon: "\u2713",
+                hint: "One step closer",
+              },
+              {
+                key: "overdue",
+                label: "Overdue",
+                icon: "\u25f7",
+                hint: "Needs a little attention",
+              },
+            ].map(({ key, label, icon, hint }) => (
+              <article key={key} className={`stat stat-${key}`}>
+                <div className="stat-heading">
+                  <span>{label}</span>
+                  <span className="stat-icon" aria-hidden="true">
+                    {icon}
+                  </span>
+                </div>
+                <strong>{summary[key] ?? 0}</strong>
+                <p>{hint}</p>
               </article>
             ))}
           </section>
           <div className="workspace">
-            <section>
-              <h2>{editing ? "Edit task" : "New task"}</h2>
+            <section className="editor-panel">
+              <div className="panel-heading">
+                <span className="panel-icon" aria-hidden="true">
+                  +
+                </span>
+                <div>
+                  <h2>{editing ? "Edit task" : "New task"}</h2>
+                  <p>
+                    {editing
+                      ? "Fine-tune your next step."
+                      : "Give your next step a place to start."}
+                  </p>
+                </div>
+              </div>
               <form key={editing?.id ?? "new"} onSubmit={save}>
                 <label>
                   Title
                   <input
                     name="title"
+                    placeholder="What would you like to get done?"
                     required
                     maxLength={160}
                     defaultValue={editing?.title}
@@ -254,6 +327,7 @@ function App() {
                   Description
                   <textarea
                     name="description"
+                    placeholder="Add a few details (optional)"
                     maxLength={4000}
                     defaultValue={editing?.description}
                   />
@@ -302,15 +376,22 @@ function App() {
                 )}
               </form>
             </section>
-            <section>
-              <h2>
-                Your tasks <small>({total})</small>
-              </h2>
+            <section className="tasks-panel">
+              <div className="task-panel-heading">
+                <div>
+                  <h2>
+                    Your tasks <small>({total})</small>
+                  </h2>
+                  <p>A little organization goes a long way.</p>
+                </div>
+                <span className="list-label">LIST VIEW</span>
+              </div>
               <div className="filters">
                 <label>
                   Search
                   <input
                     type="search"
+                    placeholder="Search your tasks..."
                     value={search}
                     maxLength={160}
                     onChange={(e) => {
@@ -352,17 +433,74 @@ function App() {
               </div>
               <div aria-live="polite">
                 {!items.length && (
-                  <p>No tasks match. Create a task or adjust your filters.</p>
+                  <div className="empty-state">
+                    <div className="empty-illustration" aria-hidden="true">
+                      <div className="empty-sheet">
+                        <span>&#10003;</span>
+                        <i />
+                        <span>&#9675;</span>
+                        <i />
+                        <span>&#9675;</span>
+                        <i />
+                      </div>
+                      <span className="empty-spark">+</span>
+                    </div>
+                    <h3>
+                      {search || status || priority
+                        ? "No matches just yet"
+                        : "A fresh start, a clear mind."}
+                    </h3>
+                    <p>No tasks match. Create a task or adjust your filters.</p>
+                    {search || status || priority ? (
+                      <button
+                        className="secondary"
+                        onClick={() => {
+                          setSearch("");
+                          setStatus("");
+                          setPriority("");
+                          setPage(1);
+                        }}
+                      >
+                        Clear filters
+                      </button>
+                    ) : (
+                      <button
+                        className="secondary"
+                        onClick={() => {
+                          document
+                            .querySelector<HTMLInputElement>(
+                              'input[name="title"]',
+                            )
+                            ?.focus();
+                        }}
+                      >
+                        + Create your first task
+                      </button>
+                    )}
+                  </div>
                 )}
                 {items.map((task) => (
-                  <article className="task" key={task.id}>
+                  <article
+                    className={`task priority-${task.priority.toLowerCase()}`}
+                    key={task.id}
+                  >
                     <div className="tags">
-                      <span>{task.status.replaceAll("_", " ")}</span>
-                      <span>{task.priority}</span>
+                      <span className={`status-${task.status.toLowerCase()}`}>
+                        {task.status.replaceAll("_", " ")}
+                      </span>
+                      <span
+                        className={`tag-priority-${task.priority.toLowerCase()}`}
+                      >
+                        {task.priority}
+                      </span>
                     </div>
                     <h3>{task.title}</h3>
                     <p className="description">{task.description}</p>
-                    {task.dueAt && <p>Due {task.dueAt.slice(0, 10)} UTC</p>}
+                    {task.dueAt && (
+                      <p className="task-deadline">
+                        Due {task.dueAt.slice(0, 10)} UTC
+                      </p>
+                    )}
                     <div className="actions">
                       <button
                         className="secondary"
@@ -415,7 +553,10 @@ function App() {
         </>
       )}
       <footer>
-        Arrowstack Task Manager | Private tasks. Clear priorities.
+        <span>
+          arrowstack <span className="footer-divider">/</span> Task Manager
+        </span>
+        <span>Private tasks. Clear priorities. Real progress.</span>
       </footer>
     </main>
   );
