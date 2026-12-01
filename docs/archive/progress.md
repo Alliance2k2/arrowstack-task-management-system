@@ -1,3 +1,5 @@
+> Historical record. Results below apply only to the stated date and commit. See [current submission readiness](../submission-readiness.md) and [verification instructions](../testing.md).
+
 
 ## 2026-11-18 - complete local audit and readiness review
 

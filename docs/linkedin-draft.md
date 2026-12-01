@@ -9,7 +9,7 @@ I adapted authentication patterns from my first project and added dedicated task
 Source: https://github.com/Alliance2k2/arrowstack-task-management-system
 Demo: [add recording link]
 
-See the repository test evidence for exact results and limits. The repository is published; see the current test evidence for hosted CI status. Fresh-stack Docker verification passed in hosted CI.
+See the repository test evidence for exact results and limits. See the [current readiness report](submission-readiness.md) for publication and hosted verification status.
 
 #Arrowstack #FullStackDevelopment #React #PostgreSQL #SoftwareEngineering
 

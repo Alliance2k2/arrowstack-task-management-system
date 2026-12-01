@@ -1,6 +1,8 @@
+> Historical record. Results below apply only to the stated date and commit. See [current submission readiness](../submission-readiness.md) and [verification instructions](../testing.md).
+
 # Submission readiness - 2026-11-19
 
-The implemented assignment scope is locally verified and published at https://github.com/Alliance2k2/arrowstack-task-management-system. See [current test evidence](testing-20261119.md), [requirements matrix](requirements-comparison-20261119.md), [API guide](api-documentation.md), [demonstration script](demo-guide.md) and [LinkedIn draft](linkedin-draft.md). Earlier readiness reports are historical.
+The implemented assignment scope is locally verified and published at https://github.com/Alliance2k2/arrowstack-task-management-system. See [current test evidence](testing-20261119.md), [requirements matrix](requirements-comparison-20261119.md), [API guide](../api-documentation.md), [demonstration script](../demo-guide.md) and [LinkedIn draft](../linkedin-draft.md). Earlier readiness reports are historical.
 
 ## Verified implementation
 

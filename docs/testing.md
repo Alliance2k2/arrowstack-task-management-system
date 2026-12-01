@@ -1,37 +1,60 @@
-> Historical context: use [2026-11-19 readiness](submission-readiness-20261119.md), [testing](testing-20261119.md) and [requirements comparison](requirements-comparison-20261119.md) for current status.
+# Verification guide
 
-# Task 2 test evidence - 2026-11-18
+Use [current readiness](submission-readiness.md) for the latest observed results and [dated evidence](evidence/20261201/README.md) for logs. Historical reports are under [archive](archive/README.md).
 
-| Check | Observed result |
-| --- | --- |
-| Backend/frontend npm ci and Prisma generation | Passed |
-| Backend typecheck / build / lint / format:check | Passed |
-| Backend tests | 36 passed, 4 files |
-| Runner safety regression | 1 passed; rejects unrelated API listener |
-| Frontend typecheck / build / lint / format:check | Passed |
-| Edge browser suite | 5 passed |
-| Two fresh migrations / status / drift | Applied / up to date / no difference |
+## Quality checks
 
-Nine task integration cases verify authentication, validation/owner injection denial, persisted creation and audit events, cross-account list/detail/edit/delete/summary isolation, case-insensitive search and status/priority filtering, pagination/invalid IDs, overdue summary, versioned updates and concurrent stale-write rejection, deletion and audit. The other 27 cases adapt the Task 1 authentication/configuration/concurrency suite for this independent service.
+Install both applications with `npm ci --prefix backend` and `npm ci --prefix frontend`. Frontend lint and formatting reuse backend tooling. Run from repository root:
 
-Five browser scenarios verify registration/login, persisted CRUD/filter/reload/logout, responsive widths 375/768/1280/1536 and keyboard focus, failed save recovery, initial offline error, and expired-session clearing. Browser screenshots in evidence/task-workflow-desktop.png and evidence/task-workflow-mobile.png were generated from the real test flow and visually inspected. They are application evidence, not original internship dashboard screenshots.
+```powershell
+npm run typecheck --prefix backend
+npm run lint --prefix backend
+npm run format:check --prefix backend
+npm run build --prefix backend
+npm run typecheck --prefix frontend
+npm run lint --prefix frontend
+npm run format:check --prefix frontend
+npm run build --prefix frontend
+```
 
-Verified defects corrected during implementation: Task 2 refresh cookie was namespaced as tasks_refresh because cookies ignore ports; auth regressions include an unrelated Task 1 cookie. PATCH defaults cleared omitted fields (regression reproduced HIGH to MEDIUM and lost description; update schema now unwraps defaults); expired session retained registration mode (regression failed then passed after clearing mode); offline initial profile failure was silently hidden (now shown). A browser locator timeout was corrected to use the actual accessible combobox role. An interrupted install/test overlap was repaired and the incomplete run discarded; final results above come from clean sequential verification.
+## PostgreSQL and browser regression tests
 
-Commands from repository root after installing/building: backend quality scripts; NODE_ENV=test and private TEST_DATABASE_URL, then backend db:migrate, test and test:runner; PLAYWRIGHT_CHANNEL=msedge on Windows and `node scripts/verify-browser.mjs`. See README for test database safeguards. CI uses installed Chromium on Ubuntu.
+Create a new disposable local database ending in `_test`. These tests delete application records. Never point them at development or shared data. Migrate as its owner using `NODE_ENV=test` and `TEST_DATABASE_URL`. After migration, grant a restricted runtime role CRUD on the application tables using the deployment guide; it needs no access to `_prisma_migrations`. Migration status and schema comparison run with the owner URL.
 
-## Verification environment and limits
+```powershell
+# Set TEST_DATABASE_URL privately to the disposable database owner's URL first.
+$env:NODE_ENV = 'test'
+npm run db:generate --prefix backend
+npm run db:migrate --prefix backend
+cd backend
+npx --no-install prisma migrate status
+npx --no-install prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code
+cd ..
+# Change TEST_DATABASE_URL privately to the restricted QA runtime URL.
+npm run build --prefix backend
+npm test --prefix backend
+npm run test:runner --prefix backend
+$env:PLAYWRIGHT_CHANNEL = 'msedge'
+node scripts/verify-browser.mjs
+```
 
-2026-11-18, Windows, Node v24.20.0, PostgreSQL 18, Edge via Playwright. A new disposable cluster was created under the parent workspace .audit-postgres on 127.0.0.1:55440; existing development data/configuration were not changed. It uses trust authentication solely for isolated local QA and is stopped at audit end; production/native setup requires SCRAM passwords. Runtime QA roles have no superuser, role/database creation or public-schema CREATE privilege; table CRUD is granted explicitly. Test suites enforce local database names ending in _test and delete their contents.
+For Chromium, omit `PLAYWRIGHT_CHANNEL` and run `npx playwright install chromium` in `frontend` first. The runner starts its own API/UI on 3003/5176, verifies the API child's identity, and shuts down its servers. Development ports 3002/5175 are left alone. Remove test environment variables afterward. Windows sandbox process restrictions can cause `spawn EPERM`; run in a terminal allowed to launch Node/Edge processes.
 
-Fresh migrations were applied successfully; `prisma migrate status` reports up to date and `prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code` reports ?No difference detected? for both projects. Database runs include PostgreSQL constraints and concurrent session/task operations, not mocked persistence. Browser runners start/stop owned servers; no development server was replaced. Sandbox process restrictions required approved execution outside the sandbox for builds/tests; those restrictions are not application test failures.
+## Dependency security
 
-No Docker/Podman executable is available, so container build/start/readiness/shutdown are unverified. Compose/Dockerfiles were reviewed but execution is not claimed. CI workflows are configured locally, not run on GitHub. No live production, load, backup restore, external penetration test, complete accessibility certification or published demo is claimed.
+Run all four commands, even when one reports a vulnerability:
 
-## Dependency audit - current registry result
+```powershell
+npm audit --include=dev --prefix backend
+npm audit --omit=dev --prefix backend
+npm audit --include=dev --prefix frontend
+npm audit --omit=dev --prefix frontend
+```
 
-Live registry audits after fixing minimatch: backend production **0**, full backend **11 high**, full frontend **5 high**. The full findings are development-tool dependency chains rooted in picomatch ReDoS (GHSA-fc5q-39xc-vjpf); these are package counts, not sixteen independent root vulnerabilities. `npm view picomatch version` returned 4.0.7, still in the advisory affected range, so no patched release was available in the checked registry. The patched minimatch 11.0.9 override removed three moderate tooling findings; lint/build/tests were verified afterward. Do not blindly use audit --force to downgrade unrelated major tools.
+Both full and production gates remain blocking in CI. Explicit step conditions let later audits execute after an earlier failure. `--omit=dev` can still include Prisma's optional peer dependency chain; do not assume an advisory affects development only. See the security evidence for resolved versions and dependency paths.
 
-Raw audit files: audit-backend-20261118.json, audit-production-20261118.json, audit-frontend-20261118.json. Sandboxed audit initially reported zero full findings; the live registry results supersede it and older reports. Production gates remain strict in CI; both full development audits are visible warning steps until the upstream tooling issue can be resolved. Static frontend output does not ship Vite/picomatch as browser runtime dependencies, but development/CI tools still have the disclosed exposure. Avoid untrusted glob patterns and update/retest when a patched release exists.
+## Docker and CI
 
-Final database privilege check: the complete backend suite also passed using its restricted audit runtime role (no superuser, database/role creation or schema CREATE). Frontend production npm audit --omit=dev separately returned zero findings; see audit-frontend-production-20261118.json. Compose and workflow YAML parsed successfully with expected services/job; this does not execute Docker or hosted CI.
+On a Docker-enabled host, follow [deployment.md](deployment.md), then run `docker compose config --quiet`, `docker compose up --build -d --wait --wait-timeout 180` and `node scripts/verify-compose.mjs`. Finish with `docker compose down`. Use a separate Compose project and disposable credentials/volume for QA; never delete a development volume.
+
+The GitHub workflow repeats installation, migration, quality, API, browser and security checks, plus a separate fresh-stack container smoke job. Docker is unavailable on this workstation. New container and hosted CI results require publication approval; earlier successful container jobs are baseline evidence only.

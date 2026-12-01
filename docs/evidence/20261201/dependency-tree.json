@@ -1,0 +1,81 @@
+{
+  "version": "0.1.0",
+  "name": "arrowstack-task-manager-backend",
+  "dependencies": {
+    "@prisma/client": {
+      "version": "7.10.1",
+      "resolved": "https://registry.npmjs.org/@prisma/client/-/client-7.10.1.tgz",
+      "overridden": false,
+      "dependencies": {
+        "prisma": {
+          "version": "7.10.1"
+        }
+      }
+    },
+    "argon2": {
+      "version": "0.45.2",
+      "resolved": "https://registry.npmjs.org/argon2/-/argon2-0.45.2.tgz",
+      "overridden": false,
+      "dependencies": {
+        "cross-env": {
+          "version": "10.1.0",
+          "resolved": "https://registry.npmjs.org/cross-env/-/cross-env-10.1.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "cross-spawn": {
+              "version": "7.1.0"
+            }
+          }
+        }
+      }
+    },
+    "eslint": {
+      "version": "10.14.0",
+      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.14.0.tgz",
+      "overridden": false,
+      "dependencies": {
+        "cross-spawn": {
+          "version": "7.1.0",
+          "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.0.tgz",
+          "overridden": true
+        }
+      }
+    },
+    "prisma": {
+      "version": "7.10.1",
+      "resolved": "https://registry.npmjs.org/prisma/-/prisma-7.10.1.tgz",
+      "overridden": false,
+      "dependencies": {
+        "@prisma/config": {
+          "version": "7.10.1",
+          "resolved": "https://registry.npmjs.org/@prisma/config/-/config-7.10.1.tgz",
+          "overridden": false,
+          "dependencies": {
+            "effect": {
+              "version": "3.22.1",
+              "resolved": "https://registry.npmjs.org/effect/-/effect-3.22.1.tgz",
+              "overridden": true
+            }
+          }
+        },
+        "@prisma/dev": {
+          "version": "0.24.17",
+          "resolved": "https://registry.npmjs.org/@prisma/dev/-/dev-0.24.17.tgz",
+          "overridden": false,
+          "dependencies": {
+            "foreground-child": {
+              "version": "3.3.1",
+              "resolved": "https://registry.npmjs.org/foreground-child/-/foreground-child-3.3.1.tgz",
+              "overridden": false,
+              "dependencies": {
+                "cross-spawn": {
+                  "version": "7.1.0"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

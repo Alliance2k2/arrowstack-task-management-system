@@ -56,6 +56,10 @@
     "node": ">=24 <25"
   },
   "overrides": {
+    "cross-spawn": "7.1.0",
+    "@prisma/config": {
+      "effect": "3.22.1"
+    },
     "@typescript-eslint/typescript-estree": {
       "minimatch": "^11.0.1"
     },

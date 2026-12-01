@@ -29,8 +29,10 @@ jobs:
           cache-dependency-path: |
             backend/package-lock.json
             frontend/package-lock.json
-      - run: npm ci --prefix backend
-      - run: npm ci --prefix frontend
+      - id: backend_install
+        run: npm ci --prefix backend
+      - id: frontend_install
+        run: npm ci --prefix frontend
       - run: npm run db:generate --prefix backend
       - run: npm run db:migrate --prefix backend
       - run: npm run typecheck --prefix backend
@@ -47,14 +49,20 @@ jobs:
         working-directory: frontend
       - run: node scripts/verify-browser.mjs
       - name: Full backend dependency audit
-        run: npm audit
+        if: ${{ !cancelled() && steps.backend_install.outcome == 'success' }}
+        run: npm audit --include=dev
         working-directory: backend
-      - run: npm audit --omit=dev
+      - name: Production backend dependency audit
+        if: ${{ !cancelled() && steps.backend_install.outcome == 'success' }}
+        run: npm audit --omit=dev
         working-directory: backend
       - name: Full frontend dependency audit
-        run: npm audit
+        if: ${{ !cancelled() && steps.frontend_install.outcome == 'success' }}
+        run: npm audit --include=dev
         working-directory: frontend
-      - run: npm audit --omit=dev
+      - name: Production frontend dependency audit
+        if: ${{ !cancelled() && steps.frontend_install.outcome == 'success' }}
+        run: npm audit --omit=dev
         working-directory: frontend
   containers:
     runs-on: ubuntu-latest

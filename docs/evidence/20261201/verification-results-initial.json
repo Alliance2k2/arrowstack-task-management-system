@@ -1,0 +1,70 @@
+[
+    {
+        "Check":  "Clean frontend install",
+        "ExitCode":  0
+    },
+    {
+        "Check":  "Prisma client generation",
+        "ExitCode":  0
+    },
+    {
+        "Check":  "Fresh PostgreSQL migrations",
+        "ExitCode":  0
+    },
+    {
+        "Check":  "Migration status",
+        "ExitCode":  0
+    },
+    {
+        "Check":  "Prisma schema drift",
+        "ExitCode":  0
+    },
+    {
+        "Check":  "Restricted QA runtime grants",
+        "ExitCode":  0
+    },
+    {
+        "Check":  "Backend TypeScript checks",
+        "ExitCode":  0
+    },
+    {
+        "Check":  "Backend lint",
+        "ExitCode":  0
+    },
+    {
+        "Check":  "Backend formatting",
+        "ExitCode":  0
+    },
+    {
+        "Check":  "Backend build",
+        "ExitCode":  0
+    },
+    {
+        "Check":  "Backend integration/configuration/concurrency tests",
+        "ExitCode":  0
+    },
+    {
+        "Check":  "Frontend TypeScript checks",
+        "ExitCode":  0
+    },
+    {
+        "Check":  "Frontend lint",
+        "ExitCode":  0
+    },
+    {
+        "Check":  "Frontend formatting",
+        "ExitCode":  0
+    },
+    {
+        "Check":  "Frontend production build",
+        "ExitCode":  0
+    },
+    {
+        "Check":  "Browser runner isolation guard",
+        "ExitCode":  0
+    },
+    {
+        "Check":  "Edge browser workflow",
+        "ExitCode":  1
+    }
+]

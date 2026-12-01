@@ -1,4 +1,4 @@
-> Current evidence: [2026-11-19 testing](testing-20261119.md) and [readiness](submission-readiness-20261119.md).
+> Current checks: [verification guide](testing.md) and [readiness](submission-readiness.md). Counts in older evidence apply to their stated commit.
 
 # Task 2 demonstration script (4-6 minutes)
 
@@ -10,5 +10,5 @@ Use disposable accounts and hide private environment files, connection strings, 
 4. Search the title and apply status/priority filters. Show an empty result and restore filters. Explain 20-row pagination.
 5. In a separate browser context register another account. It has an empty list and summary. Use the automated authorization test evidence to demonstrate cross-account detail/edit/delete return 404; do not expose bearer tokens on camera.
 6. Delete the task after confirmation, sign out, reload and show login. Explain ten-minute access JWT expiry after refresh logout.
-7. Show schema/migration files, atomic task audit writes and conditional version edit. Show actual backend/browser test results and the current dependency audit results, successful hosted CI and hosted Docker smoke results and production limitations.
+7. Show schema/migration files, atomic task audit writes and conditional version edit. Show actual backend/browser tests and dependency audit results. Open the submitted commit's hosted CI and Docker jobs, identify any pending checks, and explain the production limitations.
 8. Finish with the repository, README and API contract. Explain deferred team projects and notifications. Record the final URL and recording link in submission report after the actual recording exists.

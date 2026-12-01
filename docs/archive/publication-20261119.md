@@ -1,3 +1,5 @@
+> Historical record. Results below apply only to the stated date and commit. See [current submission readiness](../submission-readiness.md) and [verification instructions](../testing.md).
+
 # Publication checkpoint ? 2026-11-19
 
 The owner explicitly approved publishing both projects, including creating the public `Alliance2k2/arrowstack-task-management-system` repository. Earlier documents describing publication approval as pending are historical.
