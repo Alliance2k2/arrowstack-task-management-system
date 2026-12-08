@@ -6,7 +6,7 @@ Full-stack internship Task 2, built with React, TypeScript, Express, PostgreSQL 
 
 ![Arrowstack Task Manager desktop view](docs/evidence/task-workflow-desktop.png)
 
-[Mobile screenshot](docs/evidence/task-workflow-mobile.png) · [Current readiness](docs/submission-readiness.md) · [Verification](docs/testing.md) · [API documentation](docs/api-documentation.md)
+[Mobile screenshot](docs/evidence/task-workflow-mobile.png) · [Verification](docs/testing.md) · [API documentation](docs/api-documentation.md)
 
 ## Run locally
 
@@ -39,12 +39,11 @@ Open **http://127.0.0.1:5175**. The API uses port 3002; interactive API docs are
 
 Follow the [verification guide](docs/testing.md) for quality checks, disposable PostgreSQL tests, browser workflows and all four dependency audits. Tests delete their target data: use a separate local database ending in `_test`.
 
-Docker setup and native database permissions are in [deployment.md](docs/deployment.md). The Compose frontend uses port 8082. See the [demo guide](docs/demo-guide.md) for the presentation flow and the [LinkedIn draft](docs/linkedin-draft.md) for text awaiting a real recording/post link.
+Docker setup and native database permissions are in [deployment.md](docs/deployment.md). The Compose frontend uses port 8082.
 
 ## Project guide
 
 - [Architecture](docs/architecture.md), [requirements and scope](docs/requirements.md), and [API contract](docs/api-documentation.md).
-- [Current security and test evidence](docs/evidence/20261201/README.md); [historical reports](docs/archive/README.md) retain their original dates and results.
 - `backend/src`: API and authentication; `backend/prisma`: schema and migrations; `frontend/src`: interface; test directories and `scripts`: repeatable verification.
 
 Short-lived access JWTs can remain valid for ten minutes after logout. Password recovery, email verification and MFA are outside this implementation, as are team sharing and reminders. Production HTTPS, shared rate limiting, monitoring, backups and independent security review remain operational work. This project is an internship demonstration; acceptance and production readiness are not claimed.

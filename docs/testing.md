@@ -1,6 +1,6 @@
 # Verification guide
 
-Use [current readiness](submission-readiness.md) for the latest observed results and [dated evidence](evidence/20261201/README.md) for logs. Historical reports are under [archive](archive/README.md).
+Run the checks below to verify the current checkout. Hosted results are available in the repository's GitHub Actions tab.
 
 ## Quality checks
 
