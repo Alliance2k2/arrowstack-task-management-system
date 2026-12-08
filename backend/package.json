@@ -56,18 +56,18 @@
     "node": ">=24 <25"
   },
   "overrides": {
-    "cross-spawn": "7.1.0",
+    "cross-spawn": "7.1.1",
     "@prisma/config": {
       "effect": "3.22.1"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.11"
     },
     "eslint": {
-      "minimatch": "^11.0.9"
+      "minimatch": "^11.0.11"
     },
     "@eslint/config-array": {
-      "minimatch": "^11.0.9"
+      "minimatch": "^11.0.11"
     }
   }
 }
